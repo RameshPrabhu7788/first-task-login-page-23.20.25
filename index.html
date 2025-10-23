@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page with Forgot Password</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #73a24d, #1fdea4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      max-width: 90%;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      color: #555;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .input-group input:focus {
+      border-color: #2575fc;
+      outline: none;
+    }
+
+    .forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .forgot a {
+      color: #2575fc;
+      text-decoration: none;
+    }
+
+    .forgot a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      background: #3fc605;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 15px;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #02380c;
+    }
+
+    /* Forgot Password Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      width: 350px;
+      max-width: 90%;
+      text-align: left;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .close-btn, .send-btn {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .close-btn {
+      background: #ccc;
+    }
+
+    .send-btn {
+      background: #2575fc;
+      color: white;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" placeholder="Enter username or email">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+
+      <div class="forgot">
+        <label><input type="checkbox" id="remember"> Remember me</label>
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal" id="forgotModal">
+    <div class="modal-content">
+      <h3>Reset Password</h3>
+      <p>Enter your email or mobile number to reset your password:</p>
+      <input type="text" id="resetEmail" placeholder="Email or mobile number">
+      <div class="modal-buttons">
+        <button class="close-btn" id="closeModal">Cancel</button>
+        <button class="send-btn" id="sendReset">Send</button>
+      </div>
+      <p id="resetMsg" style="margin-top:10px;color:green;font-size:14px;"></p>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const forgotLink = document.getElementById('forgotLink');
+    const forgotModal = document.getElementById('forgotModal');
+    const closeModal = document.getElementById('closeModal');
+    const sendReset = document.getElementById('sendReset');
+    const resetEmail = document.getElementById('resetEmail');
+    const resetMsg = document.getElementById('resetMsg');
+
+    // Handle Login Submit
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (username === '' || password === '') {
+        alert('Please fill in both username and password.');
+        return;
+      }
+
+      alert('Login successful !');
+      loginForm.reset();
+    });
+
+    // Show Forgot Password Modal
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      forgotModal.style.display = 'flex';
+    });
+
+    // Close Modal
+    closeModal.addEventListener('click', () => {
+      forgotModal.style.display = 'none';
+      resetEmail.value = '';
+      resetMsg.textContent = '';
+    });
+
+    // Send Reset Password
+    sendReset.addEventListener('click', () => {
+      if (resetEmail.value.trim() === '') {
+        resetMsg.style.color = 'red';
+        resetMsg.textContent = 'Please enter a valid email or mobile number.';
+      } else {
+        resetMsg.style.color = 'green';
+        resetMsg.textContent = 'Reset link sent! ';
+      }
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', (e) => {
+      if (e.target === forgotModal) {
+        forgotModal.style.display = 'none';
+        resetEmail.value = '';
+        resetMsg.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>
+
